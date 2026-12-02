@@ -1295,6 +1295,95 @@ Yes
 
 ---
 
+
+### 5.3 How to Place the Mail {#hash-3}
+
+**题目描述**
+
+Given 10 boxes, numbered from 0 to 9, to store mail items. Every item is also signed with a phone number of its receiver. Try to match the box number with the last digit of the related phone number. If the box has already been occupied, use the quadratic probing method to deal with the collision.
+
+**输入格式**
+
+A series of phone numbers separated by commas.
+
+**输出格式**
+
+Output the phone numbers of the items in boxes 0 to 9. If a box is empty, output 0.
+
+**输入样例**
+
+```text
+13801014370,13901021320,13621026170
+```
+
+**输出样例**
+
+```text
+13801014370,13901021320,0,0,13621026170,0,0,0,0,0
+```
+
+**思路分析**
+
+散列+平方探测，思路比较简单
+
+注意，电话号码不一定是11位，要用`strlen`取最后一位，平方探测后要模10
+
+**题解代码（C语言）**
+
+```c
+#include <stdio.h>
+#include <string.h>
+int main(){
+	char box[10][20];
+	int vis[10]={0};
+	char a[10][20];
+	char s[2000];
+	scanf("%s",s);
+	int i,p=0,cnt=0;
+	for (i=0;s[i]!='\0';i++){
+		if (s[i]>='0'&&s[i]<='9'){
+			a[cnt][p++]=s[i];
+		}else if (s[i]==','){
+			a[cnt][p]='\0';
+			cnt++;
+			p=0;
+		}
+	}
+	a[cnt][p]='\0';
+	cnt++;
+	for (i=0;i<cnt;i++){
+		if (vis[a[i][strlen(a[i])-1]-'0']==0){
+			strcpy(box[a[i][strlen(a[i])-1]-'0'],a[i]);
+			vis[a[i][strlen(a[i])-1]-'0']=1;
+		}else {
+			int q=a[i][strlen(a[i])-1]-'0';
+			int j;
+			for (j=1;j<10;j++){
+				int k=(q+j*j)%10;
+				if (vis[k]==0){
+					strcpy(box[k],a[i]);
+					vis[k]=1;
+					break;
+				}
+			}
+		}
+	}
+	for (i=0;i<10;i++){
+		if (vis[i]==0){
+			printf("0");
+		}else {
+			printf("%s",box[i]);
+		}
+		if (i!=9){
+			printf(",");
+		}
+	}
+	printf("\n");
+}
+```
+
+---
+
 ## 06 · KMP {#kmp}
 
 <span class="chapter-pill">STRING MATCHING</span>

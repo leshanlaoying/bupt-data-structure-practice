@@ -1094,6 +1094,125 @@ int main(){
 ---
 
 
+### 2.7 Binary Heap {#tree-7}
+
+<div class="problem-tag">练习题 · 树 · 二叉堆</div>
+
+**题目描述**
+
+We can build Binary Heaps by two methods, the first is to insert items one by one from the input; the second is to build a random binary tree all together from the input at first and then adjust the tree to a binary heap. (As described in book P.140)
+
+Give a sequence of distinct integers to build two binary heaps in those two ways, and output the nodes on level order of each tree.
+
+**输入格式**
+
+2 lines.
+
+The first line means the number of sequence. This number is not limited.
+
+The second line gives the sequence of distinct integers. The integers are divided by comma. You must build the heap according to the input order.
+
+**输出格式**
+
+2 lines.
+
+Two lines of sequence of numbers divided by comma. The numbers represent the nodes on the heap by level order. The first line is the result by inserting items one by one. The second is by building the tree all together and then adjusting.
+
+**输入样例**
+
+```text
+5
+3,5,4,2,1
+```
+
+**输出样例**
+
+```text
+1,2,4,5,3
+1,2,4,3,5
+```
+
+**思路分析**
+
+两种建堆方式，本质是会写两个函数`shiftdown`和`shiftup`
+
+堆的层序遍历就是按脚标输出数组`heap`
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int size1=0,size2=0;
+int heap1[1000],heap2[1000];
+void shiftup(int n){
+	int i,tmp=heap1[n];
+	for (i=n;i>=2;i=i/2){
+		if (tmp<heap1[i/2]){
+			heap1[i]=heap1[i/2];
+		}else {
+			break;
+		}
+	}
+	heap1[i]=tmp;
+}
+void shiftdown(int n){
+	int parent=n,tmp=heap2[n];
+	int child;
+	while (1){
+		child=2*parent;
+		if (child>size2){
+			break;
+		}
+		if (child+1<=size2&&heap2[child]>heap2[child+1]){
+			child++;
+		}
+		if (tmp>heap2[child]){
+			heap2[parent]=heap2[child];
+			parent=child;
+		}else {
+			break;
+		}
+	}
+	heap2[parent]=tmp;
+}
+int main(){
+	int n,i,a[1000];
+	scanf("%d",&n);
+	for (i=1;i<=n;i++){
+		scanf("%d",&a[i]);
+		getchar();
+	}
+	for (i=1;i<=n;i++){
+		heap1[i]=a[i];
+		shiftup(i);
+	}
+	for (i=1;i<=n;i++){
+		heap2[i]=a[i];
+	}
+	size2=n;
+	for (i=size2/2+1;i>=1;i--){
+		shiftdown(i);
+	}
+	for (i=1;i<=n;i++){
+		printf("%d",heap1[i]);
+		if (i!=n){
+			printf(",");
+		}
+	}
+	printf("\n");
+	for (i=1;i<=n;i++){
+		printf("%d",heap2[i]);
+		if (i!=n){
+			printf(",");
+		}
+	}
+	printf("\n");
+}
+```
+
+---
+
+
 ## 03 · 图 {#graph}
 
 <span class="chapter-pill">GRAPHS</span>

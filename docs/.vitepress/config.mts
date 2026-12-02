@@ -28,6 +28,7 @@ export default defineConfig({
         { text: '2.4 Binary Search Tree', link: '/#tree-4' },
         { text: '2.5 Traverse Binary Search Tree', link: '/#tree-5' },
         { text: '2.6 AVL Tree', link: '/#tree-6' },
+        { text: '2.7 Binary Heap', link: '/#tree-7' },
       ] },
       { text: '03 · 图', link: '/#graph', collapsed: false, items: [
         { text: '3.1 无向图的度', link: '/#graph-1' },

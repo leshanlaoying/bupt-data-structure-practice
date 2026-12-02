@@ -19,7 +19,7 @@ outline: true
 
 <div class="info-panel" id="updates">
   <strong>📅 最新更新时间</strong>
-  <p>2026 年 10 月 28 日  （目前更新到2.5题，后面均为示例题目）</p>
+  <p>2026 年 12 月 2 日  （目前更新到5.1题，后面均为示例题目）</p>
 </div>
 
 <div class="info-panel" id="about">
@@ -1234,6 +1234,8 @@ int main(){
 <span class="chapter-pill">HASHING</span>
 
 ### 5.1 How to Place the Mail {#hash-1}
+
+<div class="problem-tag">练习题 · 散列 · 平方探测</div>
 
 **题目描述**
 

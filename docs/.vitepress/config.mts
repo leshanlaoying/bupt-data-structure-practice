@@ -38,9 +38,7 @@ export default defineConfig({
         { text: '4.2 第 K 小的数', link: '/#sort-2' },
       ] },
       { text: '05 · 散列', link: '/#hash', collapsed: false, items: [
-        { text: '5.1 不同整数的个数', link: '/#hash-1' },
-        { text: '5.2 两数之和', link: '/#hash-2' },
-        { text: '5.3 How to Place the Mail', link: '/#hash-3' },
+        { text: '5.1 How to Place the Mail', link: '/#hash-1' },
       ] },
       { text: '06 · KMP', link: '/#kmp', collapsed: false, items: [
         { text: '6.1 字符串首次匹配', link: '/#kmp-1' },

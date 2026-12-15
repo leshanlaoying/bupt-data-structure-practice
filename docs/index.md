@@ -1318,6 +1318,138 @@ int main(){
 ---
 
 
+### 3.2 Shortest Path（最短路径） {#graph-2}
+
+<div class="problem-tag">练习题 · 图</div>
+
+**题目描述**
+
+对于以下图形，求任意给定的 2 个顶点之间的最短路径。
+
+![最短路径有向带权图](./images/shortest-path.png)
+
+**输入格式**
+
+一行，2 个不同的数字（1 至 7 之间，包含 1 和 7），用逗号隔开。前面一个数字表示起始顶点，后面一个数字表示结束顶点。
+
+输入结尾没有逗号。
+
+**输出格式**
+
+一行，数字构成的序列，中间用逗号隔开，表示从起点到终点的最短路径。
+
+如果不存在最短路径，输出 `-1`。
+
+如果输出的是数字序列，结尾有逗号；如果输出 `-1`，结尾没有逗号。
+
+**输入样例 1**
+
+```text
+1,7
+```
+
+**输出样例 1**
+
+```text
+1,4,7,
+```
+
+**输入样例 2**
+
+```text
+7,1
+```
+
+**输出样例 2**
+
+```text
+-1
+```
+
+**思路分析**
+
+还是手动输入图，注意别写错了
+
+用`dijkstra`算法，开一个`pre`数组存前驱，方便最后输出路径
+
+注意小细节，如果找不到`v`要break
+
+注意判断不可到达的方式`dist[b]==inf`
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+#define inf 0x3f3f3f3f
+int main(){
+	int g[10][10]={0};
+	int dist[10]={0};
+	int i,j;
+	for (i=1;i<=7;i++){
+		dist[i]=inf;
+	}
+	g[1][2]=2;g[1][4]=1;
+	g[2][4]=3;g[2][5]=10;
+	g[3][1]=4;g[3][6]=5;
+	g[4][3]=2;g[4][5]=2;g[4][6]=8;g[4][7]=4;
+	g[5][7]=6;
+	g[7][6]=1;
+	int vis[10]={0};
+	int a,b;
+	scanf("%d,%d",&a,&b);
+	dist[a]=0;
+	int pre[10]={0};
+	pre[a]=-1;
+	for (i=1;i<=7;i++){
+		int v=0;
+		for (j=1;j<=7;j++){
+			if (vis[j]==0){
+				if (v==0){
+					if (dist[j]!=inf){
+						v=j;
+					}
+				}else {
+					if (dist[j]<dist[v]){
+						v=j;
+					}
+				}
+			}
+		}
+		if (v==0){
+			break;
+		}
+		vis[v]=1;
+		for (j=1;j<=7;j++){
+			if (g[v][j]!=0&&vis[j]==0){
+				if (dist[j]>dist[v]+g[v][j]){
+					dist[j]=dist[v]+g[v][j];
+					pre[j]=v;
+				}
+			}
+		}
+	}
+	if (dist[b]==inf){
+		printf("-1");
+		return 0;
+	}
+	int out[10];
+	int cnt=0;
+	while (1){
+		out[cnt++]=b;
+		b=pre[b];
+		if (b==-1){
+			break;
+		}
+	}
+	for (i=cnt-1;i>=0;i--){
+		printf("%d,",out[i]);
+	}
+}
+```
+
+---
+
+
 ## 04 · 排序 {#sort}
 
 <span class="chapter-pill">SORTING</span>

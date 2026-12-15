@@ -32,6 +32,7 @@ export default defineConfig({
       ] },
       { text: '03 · 图', link: '/#graph', collapsed: false, items: [
         { text: '3.1 拓扑排序', link: '/#graph-1' },
+        { text: '3.2 Shortest Path（最短路径）', link: '/#graph-2' },
       ] },
       { text: '04 · 排序', link: '/#sort', collapsed: false, items: [
         { text: '4.1 升序排序', link: '/#sort-1' },

@@ -19,7 +19,7 @@ outline: true
 
 <div class="info-panel" id="updates">
   <strong>📅 最新更新时间</strong>
-  <p>2026 年 12 月 16 日  （目前更新到5.1题，后面均为示例题目）</p>
+  <p>2026 年 12 月 26 日  （目前更新到5.1题，后面均为示例题目）</p>
 </div>
 
 <div class="info-panel" id="about">
@@ -1207,6 +1207,144 @@ int main(){
 		}
 	}
 	printf("\n");
+}
+```
+
+---
+
+
+### 2.8 Binomial Queue {#tree-8}
+
+<div class="problem-tag">练习题 · 树</div>
+
+**题目描述**
+
+Give a sequence of numbers (>0), build a Binomial Queue by inserting them one by one. At last output the k-th binomial tree (a multi-branches tree) by level order. If the k-th tree is null, output 0.
+
+**输入格式**
+
+Two lines.
+
+The first line is the sequence of numbers (>0), separated by comma.
+
+The second line is the number of the binomial tree to be output.
+
+**输出格式**
+
+One line, list all nodes of the k-th binomial tree by level order, separated by comma. If the k-th tree is null, output 0.
+
+**输入样例**
+
+```text
+2,1,3,4,
+2
+```
+
+**输出样例**
+
+```text
+1,2,3,4,
+```
+
+**思路分析**
+
+得先了解一下二项队列的定义，只用实现插入就行
+
+树用孩子兄弟保存法，每个节点有指针`fisrtchild` `nextsibling` `lastchild`
+
+主要是实现函数`createnode` `conbinetrees` `insert`
+
+读入数据得用`getchar`逐个读入
+
+第一行判断读入结束是`ch=='\n'`
+
+注意如果是空树的话，输出`0,`，后面还有一个逗号
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+#include <stdlib.h>
+struct node {
+	int data;
+	struct node *firstchild;
+	struct node *nextsibling;
+	struct node *lastchild;
+};
+struct node *trees[10000]={NULL};
+
+struct node *createnode(int x){
+	struct node *p=malloc(sizeof(struct node));
+	p->data=x;
+	p->firstchild=NULL;
+	p->lastchild=NULL;
+	p->nextsibling=NULL;
+	return p;
+}
+
+struct node *combinetrees(struct node *t1,struct node *t2){
+	if (t1->data>t2->data){
+		struct node *tmp=t1;
+		t1=t2;
+		t2=tmp;
+	}
+	if (t1->firstchild==NULL){
+		t1->firstchild=t2;
+		t1->lastchild=t2;
+	}else {
+		t1->lastchild->nextsibling=t2;
+		t1->lastchild=t2;
+	}
+	return t1;
+}
+
+void insert(int x){
+	struct node *p=createnode(x);
+	int k=0;
+	while(trees[k]){
+		p=combinetrees(p,trees[k]);
+		trees[k]=NULL;
+		k++;
+	}
+	trees[k]=p;
+}
+
+void levelorder(int x){
+	if (trees[x]==NULL){
+		printf("0,");
+		return;
+	}
+	struct node *q[10000];
+	int rear=-1,front=0;
+	q[++rear]=trees[x];
+	while (rear>=front){
+		struct node *u=q[front++];
+		printf("%d,",u->data);
+		struct node *t=u->firstchild;
+		while (t){
+			q[++rear]=t;
+			t=t->nextsibling;
+		}
+	}
+}
+
+int main(){
+	int num=0;
+	int ch;
+	while (1){
+		ch=getchar();
+		if (ch>='0'&&ch<='9'){
+			num=num*10+ch-'0';
+		}else if (ch==','){
+			insert(num);
+			num=0;
+		}else if (ch==EOF||ch=='\n'){
+			break;
+		}
+	}
+	int k;
+	scanf("%d",&k);
+	levelorder(k);
 }
 ```
 

@@ -36,8 +36,7 @@ export default defineConfig({
         { text: '3.2 Shortest Path（最短路径）', link: '/#graph-2' },
       ] },
       { text: '04 · 排序', link: '/#sort', collapsed: false, items: [
-        { text: '4.1 升序排序', link: '/#sort-1' },
-        { text: '4.2 第 K 小的数', link: '/#sort-2' },
+        { text: '4.1 Insertion Sort', link: '/#sort-1' },
       ] },
       { text: '05 · 散列', link: '/#hash', collapsed: false, items: [
         { text: '5.1 How to Place the Mail', link: '/#hash-1' },

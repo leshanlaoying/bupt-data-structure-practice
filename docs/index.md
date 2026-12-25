@@ -1592,67 +1592,85 @@ int main(){
 
 <span class="chapter-pill">SORTING</span>
 
-### 4.1 升序排序 {#sort-1}
+
+### 4.1 Insertion Sort {#sort-1}
 
 <div class="problem-tag">练习题 · 排序</div>
 
 **题目描述**
 
-给定 `n` 个整数，将它们按从小到大的顺序输出。
+Implement the insertion sort algorithm in increasing order.
 
 **输入格式**
 
-第一行输入 `n`，第二行输入 `n` 个整数。
+2 lines.
+
+The first line means the number of keys (≤20).
+
+The second line gives the initial key sequence consisting of several integers separated by commas.
 
 **输出格式**
 
-输出排序后的整数，以空格分隔。
+Several lines.
+
+Each line gives the result of every iteration of insertion sort. Add `\n` to the end of each line.
 
 **输入样例**
 
 ```text
-5
-9 1 4 2 8
+3
+7,3,1,
 ```
 
 **输出样例**
 
 ```text
-1 2 4 8 9
+3,7,1,
+1,3,7,
+```
+
+**思路分析**
+
+标准的插入排序
+
+选一个数，依次跟前面的数比大小，若小，前面的数后移；若大，插入
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int main(){
+	int n;
+	scanf("%d",&n);
+	int a[100]={0};
+	int i,j;
+	for (i=0;i<n;i++){
+		scanf("%d",&a[i]);
+		getchar();
+	}
+	for (i=1;i<n;i++){
+		int tmp=a[i];
+		for (j=i-1;j>=0;j--){
+			if (tmp<a[j]){
+				a[j+1]=a[j];
+				if (j==0){
+					a[j]=tmp;
+				}
+			}else {
+				a[j+1]=tmp;
+				break;
+			}
+		}
+		for (j=0;j<n;j++){
+			printf("%d,",a[j]);
+		}
+		printf("\n");
+	}
+}
 ```
 
 ---
 
-### 4.2 第 K 小的数 {#sort-2}
-
-<div class="problem-tag">练习题 · 排序</div>
-
-**题目描述**
-
-给定 `n` 个整数和整数 `k`，求按升序排列后第 `k` 个数（`k` 从 1 开始）。
-
-**输入格式**
-
-第一行输入 `n k`，第二行输入 `n` 个整数。
-
-**输出格式**
-
-输出第 `k` 小的数。
-
-**输入样例**
-
-```text
-5 3
-9 1 4 2 8
-```
-
-**输出样例**
-
-```text
-4
-```
-
----
 
 ## 05 · 散列 {#hash}
 

@@ -1672,6 +1672,169 @@ int main(){
 ---
 
 
+### 4.2 Shell Sort {#sort-2}
+
+<div class="problem-tag">练习题 · 排序</div>
+
+**题目描述**
+
+Use Shell sort algorithm and Shell Increment Sequence to sort a sequence in descending orders.
+
+**输入格式**
+
+2 lines.
+
+The first line means the number (≤20) of keys.
+
+The second line consists of several integers separated by commas.
+
+**输出格式**
+
+Several lines.
+
+Each line shows the middle result of Shell sort. Add `\n` to the end of each line.
+
+**输入样例**
+
+```text
+10
+49,38,65,97,76,13,27,50,2,8,
+```
+
+**输出样例**
+
+```text
+49,38,65,97,76,13,27,50,2,8,
+76,97,65,50,49,38,27,13,2,8,
+97,76,65,50,49,38,27,13,8,2,
+```
+
+**思路分析**
+
+标准的希尔排序
+
+按希尔增量序列，每一轮是一次插入排序
+
+要三重循环
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int main(){
+	int n,a[100];
+	scanf("%d",&n);
+	int i,j;
+	for (i=0;i<n;i++){
+		scanf("%d",&a[i]);
+		getchar();
+	}
+
+	int gap;
+	for (gap=n/2;gap>0;gap=gap/2){
+		for (i=gap;i<n;i++){
+			int tmp=a[i];
+			for (j=i;j>=gap;j-=gap){
+				if (tmp>a[j-gap]){
+					a[j]=a[j-gap];
+					if (j-gap>=0&&j-gap<gap){
+						a[j-gap]=tmp;
+					}
+				}else {
+					a[j]=tmp;
+					break;
+				}
+			}
+		}
+		for (i = 0;i < n;i++){
+			printf("%d,",a[i]);
+		}
+		printf("\n");
+	}
+}
+```
+
+---
+
+
+### 4.3 Selection Sort {#sort-3}
+
+<div class="problem-tag">练习题 · 排序</div>
+
+**题目描述**
+
+Use selection sort algorithm to sort a sequence in ascending orders.
+
+**输入格式**
+
+2 lines.
+
+The first line means the number (≤20) of keys.
+
+The second line consists of several integers separated by commas.
+
+**输出格式**
+
+Several lines. Each line shows the step result of selection sort.
+
+Add `\n` to the end of each line.
+
+**输入样例**
+
+```text
+5
+49,38,65,97,76,
+```
+
+**输出样例**
+
+```text
+38,49,65,97,76,
+38,49,65,97,76,
+38,49,65,76,97,
+```
+
+**思路分析**
+
+标准的选择排序
+
+每轮找最小的，交换到前面
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+#define INF 0x3f3f3f3f
+int main(){
+	int n,a[100];
+	scanf("%d",&n);
+	int i,j;
+	for (i=0;i<n;i++){
+		scanf("%d",&a[i]);
+		getchar();
+	}
+	for (i=0;i<n-1;i++){
+		int min=INF,index=-1;
+		for (j=i;j<n;j++){
+			if (a[j]<min){
+				min=a[j];
+				index=j;
+			}
+		}
+		int tmp=a[i];
+		a[i]=a[index];
+		a[index]=tmp;
+		for (j=0;j<n;j++){
+			printf("%d,",a[j]);
+		}
+		printf("\n");
+	}
+}
+```
+
+---
+
+
 ## 05 · 散列 {#hash}
 
 <span class="chapter-pill">HASHING</span>

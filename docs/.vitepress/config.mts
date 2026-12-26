@@ -37,6 +37,8 @@ export default defineConfig({
       ] },
       { text: '04 · 排序', link: '/#sort', collapsed: false, items: [
         { text: '4.1 Insertion Sort', link: '/#sort-1' },
+        { text: '4.2 Shell Sort', link: '/#sort-2' },
+        { text: '4.3 Selection Sort', link: '/#sort-3' },
       ] },
       { text: '05 · 散列', link: '/#hash', collapsed: false, items: [
         { text: '5.1 How to Place the Mail', link: '/#hash-1' },

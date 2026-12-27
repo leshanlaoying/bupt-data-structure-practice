@@ -19,7 +19,7 @@ outline: true
 
 <div class="info-panel" id="updates">
   <strong>📅 最新更新时间</strong>
-  <p>2026 年 12 月 26 日  （目前更新到5.1题，后面均为示例题目）</p>
+  <p>2026 年 12 月 27 日  （目前已经全部更新，祝大家期末考试顺利！！！）</p>
 </div>
 
 <div class="info-panel" id="about">
@@ -1351,6 +1351,90 @@ int main(){
 ---
 
 
+### 2.9 霍夫曼解码 {#tree-9}
+
+<div class="problem-tag">练习题 · 树</div>
+
+**题目描述**
+
+设用于通信的电文由 a 到 h 共 8 个字母组成，字母在电文中出现的频率为 7，19，2，6，32，3，21，10。
+
+根据这些频率作为权值构造哈夫曼树。用这棵哈夫曼树，将一串 0 和 1 组成的字符串，解码为其对应的字符。
+
+**输入格式**
+
+一个字符串（长度不超过 100），全部由 0 和 1 构成。并且这些编码都是符合哈夫曼树编码规则的，不会出现错误的编码格式。
+
+**输出格式**
+
+一个字符串，由 a 到 h 的字母组成，是输入的 01 字符串的解码内容。
+
+**输入样例**
+
+```text
+10111010100001000110011110110100
+```
+
+**输出样例**
+
+```text
+hacfdehgb
+```
+
+**思路分析**
+
+动手画出哈夫曼树，手算出哈夫曼编码表，如下表
+
+| 字母 | 权值 | 哈夫曼编码 |
+| --- | --- | --- |
+| a | 7 | `1010` |
+| b | 19 | `00` |
+| c | 2 | `10000` |
+| d | 6 | `1001` |
+| e | 32 | `11` |
+| f | 3 | `10001` |
+| g | 21 | `01` |
+| h | 10 | `1011` |
+
+依次读入输入字符串的每一位，和哈夫曼编码表作比较
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+#include <string.h>
+int main(){
+	char str[1000];
+	scanf("%s",str);
+	char s[10][1000];
+	strcpy(s[0],"1010");
+	strcpy(s[1],"00");
+	strcpy(s[2],"10000");
+	strcpy(s[3],"1001");
+	strcpy(s[4],"11");
+	strcpy(s[5],"10001");
+	strcpy(s[6],"01");
+	strcpy(s[7],"1011");
+	char tmp[100];
+	int p=0;
+	int i,j;
+	for (i=0;str[i]!='\0';i++){
+		tmp[p]=str[i];
+		tmp[p+1]='\0';
+		p++;
+		for (j=0;j<=7;j++){
+			if (strcmp(tmp,s[j])==0){
+				printf("%c",'a'+j);
+				p=0;
+			}
+		}
+	}
+}
+```
+
+---
+
+
 ## 03 · 图 {#graph}
 
 <span class="chapter-pill">GRAPHS</span>
@@ -1587,6 +1671,106 @@ int main(){
 
 ---
 
+
+### 3.3 朋友圈点赞 {#graph-3}
+
+<div class="problem-tag">练习题 · 图</div>
+
+**题目描述**
+
+模拟微信朋友圈点赞的场景，要求用十字链表的方式进行数据结构的设计。
+
+共有 5 个人，序号分别是 0 到 4。他们之间有不同的关注关系，这个关系由输入的序列来决定。
+
+每个人都发表了一个朋友圈的短语，关注他的人进行点赞或不点赞。
+
+点赞的规则为：每个人对其关注的朋友按照序号进行排序，只对其关注的朋友中的顺序为奇数的朋友点赞，对偶数的朋友不点赞。
+
+要求计算某个人被点赞的情况。
+
+**输入格式**
+
+2 行。
+
+第 1 行为一个数字构成的序列，数字间用逗号隔开，并以逗号结尾。每两个数字为一组，前面的数字代表的这个人能够看到后面那个数字代表的人的朋友圈。
+
+第 2 行为要统计的被点赞的那个人的序号。
+
+**输出格式**
+
+1 行，列出点赞的那些朋友的序号。
+
+如果只有一个赞，显示该朋友的序号加逗号结尾。
+
+如果有多个，应从小到大排序，中间用逗号隔开，并以逗号结尾。
+
+如果没有人点赞，则显示 `-1`。
+
+**输入样例**
+
+```text
+0,1,0,2,0,3,1,4,2,1,2,3,3,2,4,0,4,1,4,3,
+2
+```
+
+**输出样例**
+
+```text
+3,
+```
+
+**思路分析**
+
+不用用十字链表，直接用邻接矩阵就行
+
+当成有向图，考虑入度出度就行
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int main(){
+	int a[5][5]={0};
+	while (1){
+		char b,c;
+		b=getchar();
+		if (b=='\n'||b==EOF){
+			break;
+		}
+		getchar();
+		c=getchar();
+		getchar();
+		a[b-'0'][c-'0']=1;
+	}
+	int flag[5][5]={0};
+	int i,j;
+	for (i=0;i<5;i++){
+		int cnt=0;
+		for (j=0;j<5;j++){
+			if (a[i][j]==1){
+				cnt++;
+				if (cnt%2==1){
+					flag[i][j]=1;
+				}
+			}
+		}
+	}
+	int k;
+	scanf("%d",&k);
+	int yes=0;
+	for (i=0;i<5;i++){
+		if (flag[i][k]==1){
+			yes++;
+			printf("%d,",i);
+		}
+	}
+	if (yes==0){
+		printf("-1");
+	}
+}
+```
+
+---
 
 ## 04 · 排序 {#sort}
 
@@ -1834,6 +2018,261 @@ int main(){
 
 ---
 
+
+### 4.4 Quick Sort {#sort-4}
+
+<div class="problem-tag">练习题 · 排序</div>
+
+**题目描述**
+
+According to the basic idea of quick sort algorithm described in class, we will modify a little bit of this algorithm.
+
+Only the first pivot is given by the input operation. The other pivots will still use Median-of-Three partitioning method.
+
+The initial sequence is `{49,38,65,97,76,13,27,50,2,8}`. We will sort this sequence in ascending order.
+
+The parameter Cutoff is 3.
+
+**输入格式**
+
+The index of first pivot in the sequence. The index begins from 0.
+
+**输出格式**
+
+Several lines. Each line shows the temporary result of sort.
+
+In each iteration, if the quicksort method is used, then add `Qsort:` before the result. The first number in brackets is the left index of sequence processed by quick sort method, and the second number is the right index of this sequence.
+
+If the insertion sort method is used, then add `Insert:` before the result. The first number in brackets is the left index of sequence processed by insertion sort method, and the second number means the amount of the following elements.
+
+Add `\n` to the end of each line.
+
+**输入样例**
+
+```text
+1
+```
+
+**输出样例**
+
+```text
+Qsort(0,9):2,8,27,13,38,97,65,50,49,76,
+Qsort(0,3):2,8,27,13,38,97,65,50,49,76,
+insert(0,1):2,8,27,13,38,97,65,50,49,76,
+insert(2,2):2,8,13,27,38,97,65,50,49,76,
+Qsort(5,9):2,8,13,27,38,50,65,49,76,97,
+insert(5,3):2,8,13,27,38,49,50,65,76,97,
+insert(9,1):2,8,13,27,38,49,50,65,76,97,
+```
+
+**思路分析**
+
+快速排序+插入排序
+
+快速排序选定pivot之后，将他交换到最右侧，不参与快速排序
+
+记住快排的核心，左右双指针
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int a[10]={49,38,65,97,76,13,27,50,2,8};
+
+void swap(int i,int j){
+	int t=a[i];
+	a[i]=a[j];
+	a[j]=t;
+}
+
+void insertsort(int left,int right){
+	int i,j;
+	for (i=left+1;i<=right;i++){
+		int tmp=a[i];
+		for (j=i;j>left&&a[j-1]>tmp;j--){
+			a[j]=a[j-1];
+		}
+		a[j]=tmp;
+	}
+	printf("insert(%d,%d):",left,right-left+1);
+	for (i=0;i<10;i++){
+		printf("%d,",a[i]);
+	}
+	printf("\n");
+}
+
+int median3(int left,int right){
+	int center=(left+right)/2;
+	if (a[left]>a[center]){
+		swap(left,center);
+	}
+	if (a[left]>a[right]){
+		swap(left,right);
+	}
+	if (a[center]>a[right]){
+		swap(center,right);
+	}
+	swap(center,right-1);
+	return right-1; 
+}
+
+void quicksort(int left,int right,int firstpivot){
+	if (right-left+1<=3){
+		insertsort(left,right);
+		return;
+	}
+	int pos,i,j;
+	if (firstpivot>=0){
+		swap(firstpivot,right);
+		pos=right;
+		i=left,j=right-1;
+	}else {
+		pos=median3(left,right);
+		i=left+1,j=pos-1;
+	}
+	while(1){
+		while (i<=pos-1&&a[i]<a[pos]){
+			i++;
+		}
+		while (j>=left&&a[j]>a[pos]){
+			j--;
+		}
+		if (i>=j){
+			break;
+		}
+		swap(i,j);
+		i++;j--;
+	}
+	swap(i,pos);
+	printf("Qsort(%d,%d):",left,right);
+	for (j=0;j<10;j++){
+		printf("%d,",a[j]);
+	}
+	printf("\n");
+	quicksort(left,i-1,-1);
+	quicksort(i+1,right,-1);
+}
+
+int main(){
+	int n;
+	scanf("%d",&n);
+	quicksort(0,9,n);
+}
+```
+
+---
+
+
+### 4.5 Radix Sort {#sort-5}
+
+<div class="problem-tag">练习题 · 排序</div>
+
+**题目描述**
+
+Given a sequence of numbers separated by comma, you should sort them by radix sort.
+
+Output the step result of each pass.
+
+**输入格式**
+
+2 lines.
+
+The first line is a sequence of numbers (≤20) separated by comma.
+
+The second line is the step pass number (<5).
+
+**输出格式**
+
+1 line.
+
+The sequence of the specified pass separated by comma.
+
+**输入样例**
+
+```text
+5,2,21,
+1
+```
+
+**输出样例**
+
+```text
+21,2,5,
+```
+
+**思路分析**
+
+基数排序（Radix Sort）是一种非比较排序算法。本题采用最低位优先（LSD）基数排序，从个位开始，依次按照十位、百位、千位进行排序。
+
+1. **确定排序趟数**：寻找序列中的最大值，根据最大值的位数确定基数排序需要进行的趟数。
+2. **提取数字**：使用 `(a[i]/exp)%10` 获取当前元素对应数位上的数字，其中 `exp` 依次取 1、10、100、1000 等。
+3. **分配（Distribution）**：设置 10 个桶，根据当前数位上的数字，将元素按照原有顺序放入对应的桶中。
+4. **收集（Collection）**：按照桶编号从 0 到 9 的顺序，将各桶中的元素依次取出，重新存入原数组。
+5. **输出结果**：每完成一次分配与收集，排序趟数加 1，当达到指定趟数 `t` 时，输出当前序列，并在下一趟开始前清空各桶的计数。
+
+其中，`count[i]` 用于记录第 i 个桶中元素的数量。
+
+- 时间复杂度：O(d(N+R))
+- 空间复杂度：当前二维桶实现为 O(RN)；常规计数分配实现为 O(N+R)
+- 稳定性：稳定排序
+- d 为最大元素的位数，R 为基数，本题中 R=10。
+
+**题解代码（C语言）**
+
+```c:line-numbers
+#include <stdio.h>
+int main(){
+	int n=0,a[1000];
+	int i,j;
+	char ch;
+	int num=0;
+	int max=-1;
+	while (1){
+		ch=getchar();
+		if (ch>='0'&&ch<='9'){
+			num=num*10+ch-'0';
+		}else if (ch==','){
+			a[n++]=num;
+			if (num>max){
+				max=num;
+			}
+			num=0;
+		}else if (ch==EOF||ch=='\n'){
+			break;
+		}
+	}
+	int t;
+	scanf("%d",&t);
+	int bucket[10][1000];
+	int count[10]={0};
+	int exp=1;
+	int cnt=0;
+	for (exp=1;max/exp>0;exp*=10){
+		for (i=0;i<n;i++){
+			int digit=(a[i]/exp)%10;
+			bucket[digit][count[digit]++]=a[i];
+		}
+		int k=0;
+		for (i=0;i<=9;i++){
+			for (j=0;j<count[i];j++){
+				a[k++]=bucket[i][j];
+			}
+		}
+		cnt++;
+		if (cnt==t){
+			for (i=0;i<n;i++){
+				printf("%d,",a[i]);
+			}
+			printf("\n");
+		}
+		for (i=0;i<=9;i++){
+			count[i]=0;
+		}
+	}
+}
+```
+
+---
 
 ## 05 · 散列 {#hash}
 

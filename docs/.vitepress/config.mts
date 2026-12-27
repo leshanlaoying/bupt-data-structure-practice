@@ -30,15 +30,19 @@ export default defineConfig({
         { text: '2.6 AVL Tree', link: '/#tree-6' },
         { text: '2.7 Binary Heap', link: '/#tree-7' },
         { text: '2.8 Binomial Queue', link: '/#tree-8' },
+        { text: '2.9 霍夫曼解码', link: '/#tree-9' },
       ] },
       { text: '03 · 图', link: '/#graph', collapsed: false, items: [
         { text: '3.1 拓扑排序', link: '/#graph-1' },
         { text: '3.2 Shortest Path（最短路径）', link: '/#graph-2' },
+        { text: '3.3 朋友圈点赞', link: '/#graph-3' },
       ] },
       { text: '04 · 排序', link: '/#sort', collapsed: false, items: [
         { text: '4.1 Insertion Sort', link: '/#sort-1' },
         { text: '4.2 Shell Sort', link: '/#sort-2' },
         { text: '4.3 Selection Sort', link: '/#sort-3' },
+        { text: '4.4 Quick Sort', link: '/#sort-4' },
+        { text: '4.5 Radix Sort', link: '/#sort-5' },
       ] },
       { text: '05 · 散列', link: '/#hash', collapsed: false, items: [
         { text: '5.1 How to Place the Mail', link: '/#hash-1' },
